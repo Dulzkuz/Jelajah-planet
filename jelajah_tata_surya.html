@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelajah Tata Surya</title>
+<style>
+:root{--bg:#070b1b;--panel:#111a33;--muted:#aab5d1;--text:#f4f6ff;--accent:#7c9cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#1c2c59 0%,#0b1230 38%,#050816 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1px 1px at 80px 110px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#c9d8ff 98%,transparent);background-size:220px 170px}
+header{position:relative;text-align:center;padding:66px 20px 42px}
+.eyebrow{color:#a9bcff;letter-spacing:3px;text-transform:uppercase;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.3rem,7vw,4.5rem);line-height:1.05;margin:14px 0;background:linear-gradient(90deg,#fff,#a9c4ff,#d9b7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.7}
+.solar{height:155px;display:flex;align-items:center;justify-content:center;gap:18px;overflow:hidden;margin:4px auto 0;max-width:900px}
+.sun{width:88px;height:88px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6bd,#ffb52e 45%,#f36c18 75%);box-shadow:0 0 35px #ffad35,0 0 80px #ff9a2866}
+.orbit-dot{border-radius:50%;flex:none;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+main{position:relative;max-width:1100px;margin:auto;padding:0 20px 70px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:15px 0 20px}
+h2{margin:0;font-size:1.5rem}
+.section-head span{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#172344dd,#0d152bdd);border:1px solid #ffffff18;border-radius:20px;padding:20px;min-height:245px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:#8daaff88;box-shadow:0 14px 35px #0005}
+.planet-wrap{height:105px;display:grid;place-items:center}
+.planet{width:var(--size,65px);height:var(--size,65px);border-radius:50%;background:var(--planet);box-shadow:inset -13px -8px 18px #0008,0 0 25px var(--glow,#ffffff22);position:relative;animation:float 5s ease-in-out infinite}
+.planet.ring:after{content:"";position:absolute;width:145%;height:35%;border:5px solid #d6c39a;opacity:.8;border-left-color:#a38f70;border-right-color:#e6d7b2;border-radius:50%;left:-22%;top:33%;transform:rotate(-18deg)}
+.planet.mercury{--planet:radial-gradient(circle at 30% 28%,#c9c2b8,#817c7c 55%,#4c4b56);--size:48px}
+.planet.venus{--planet:radial-gradient(circle at 30% 25%,#ffe3a1,#c88745 60%,#70412c);--size:61px}
+.planet.earth{--planet:radial-gradient(circle at 30% 25%,#b5edff,#278bd2 48%,#17436d);--size:68px}
+.planet.mars{--planet:radial-gradient(circle at 30% 25%,#ffb17d,#c34c2e 58%,#642b28);--size:56px}
+.planet.jupiter{--planet:repeating-linear-gradient(0deg,#c58d63 0 9px,#ead0a5 10px 17px,#9b5d45 18px 23px);--size:91px}
+.planet.saturn{--planet:repeating-linear-gradient(0deg,#e8d6a9 0 8px,#b98e58 9px 14px);--size:78px}
+.planet.uranus{--planet:radial-gradient(circle at 30% 25%,#d3ffff,#78cbd0 60%,#387e98);--size:69px}
+.planet.neptune{--planet:radial-gradient(circle at 30% 25%,#8bbaff,#3156c9 60%,#172d76);--size:67px}
+.number{font-size:.72rem;color:#9eb2ff;letter-spacing:1.5px;text-transform:uppercase}
+.card h3{margin:5px 0 7px;font-size:1.2rem}
+.card p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0 0 15px}
+.more{border:0;background:#263b70;color:#eaf0ff;padding:9px 13px;border-radius:10px;font-weight:650;cursor:pointer}
+.more:hover{background:#38569a}
+.fact{margin-top:30px;padding:23px;border-radius:18px;background:#111a33cc;border:1px solid #ffffff18;display:flex;gap:16px;align-items:center}
+.fact .emoji{font-size:2rem}
+.fact p{margin:5px 0 0;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:24px;color:#8290b3;font-size:.8rem}
+dialog{width:min(520px,calc(100% - 30px));border:1px solid #7189d866;border-radius:20px;background:#101a35;color:var(--text);padding:25px;box-shadow:0 25px 80px #000b}
+dialog::backdrop{background:#020510bb;backdrop-filter:blur(5px)}
+dialog h2{margin:0 0 10px}
+dialog p{color:#c0c9df;line-height:1.7}
+.close{float:right;border:0;border-radius:9px;background:#29395e;color:white;padding:7px 11px;cursor:pointer}
+@media(max-width:520px){header{padding-top:48px}.section-head{display:block}.section-head span{display:block;margin-top:6px}.fact{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Petualangan luar angkasa</div>
+  <h1>Jelajah Tata Surya</h1>
+  <p>Mari mengenal delapan planet yang mengelilingi Matahari. Setiap planet memiliki ukuran, suhu, dan keunikan yang berbeda!</p>
+  <div class="solar" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="orbit-dot" style="width:13px;height:13px;background:#aaa;box-shadow:0 0 10px #aaa"></div>
+    <div class="orbit-dot" style="width:19px;height:19px;background:#d9a45e"></div>
+    <div class="orbit-dot" style="width:23px;height:23px;background:#318bd4"></div>
+    <div class="orbit-dot" style="width:17px;height:17px;background:#d45b3d"></div>
+    <div class="orbit-dot" style="width:37px;height:37px;background:#c99a70"></div>
+    <div class="orbit-dot" style="width:32px;height:32px;background:#d6bd8d"></div>
+    <div class="orbit-dot" style="width:27px;height:27px;background:#83d4d7"></div>
+    <div class="orbit-dot" style="width:26px;height:26px;background:#4569db"></div>
+  </div>
+</header>
+<main>
+  <div class="section-head"><h2>Kenali 8 Planet</h2><span>Klik tombol untuk membaca penjelasan lengkap</span></div>
+  <section class="grid" id="planetGrid">
+    <article class="card"><div class="planet-wrap"><div class="planet mercury"></div></div><div class="number">01 · Planet pertama</div><h3>Merkurius</h3><p>Planet terkecil dan paling dekat dengan Matahari.</p><button class="more" data-planet="0">Pelajari lebih lanjut →</button></article>
+    <article class="card"><div class="planet-wrap"><div class="planet venus"></div></div><div class="number">02 · Planet kedua</div><h3>Venus</h3><p>Planet terpanas dengan atmosfer yang sangat tebal.</p><button class="more" data-planet="1">Pelajari lebih lanjut →</button></article>
+    <article class="card"><div class="planet-wrap"><div class="planet earth"></div></div><div class="number">03 · Planet ketiga</div><h3>Bumi</h3><p>Rumah bagi manusia dan berbagai bentuk kehidupan.</p><button class="more" data-planet="2">Pelajari lebih lanjut →</button></article>
+    <article class="card"><div class="planet-wrap"><div class="planet mars"></div></div><div class="number">04 · Planet keempat</div><h3>Mars</h3><p>Dikenal sebagai Planet Merah karena permukaannya kaya besi oksida.</p><button class="more" data-planet="3">Pelajari lebih lanjut →</button></article>
+    <article class="card"><div class="planet-wrap"><div class="planet jupiter"></div></div><div class="number">05 · Planet kelima</div><h3>Jupiter</h3><p>Planet terbesar dengan badai raksasa yang terkenal.</p><button class="more" data-planet="4">Pelajari lebih lanjut →</button></article>
+    <article class="card"><div class="planet-wrap"><div class="planet saturn ring"></div></div><div class="number">06 · Planet keenam</div><h3>Saturnus</h3><p>Terkenal karena sistem cincinnya yang indah dan luas.</p><button class="more" data-planet="5">Pelajari lebih lanjut →</button></article>
+    <article class="card"><div class="planet-wrap"><div class="planet uranus"></div></div><div class="number">07 · Planet ketujuh</div><h3 Uranus</h3><p>Planet raksasa es yang berputar dengan kemiringan ekstrem.</p><button class="more" data-planet="6">Pelajari lebih lanjut →</button></article>
+    <article class="card"><div class="planet-wrap"><div class="planet neptune"></div></div><div class="number">08 · Planet kedelapan</div><h3>Neptunus</h3><p>Planet terjauh dari Matahari dengan angin yang sangat kencang.</p><button class="more" data-planet="7">Pelajari lebih lanjut →</button></article>
+  </section>
+  <aside class="fact"><div class="emoji">☀️</div><div><strong>Tahukah kamu?</strong><p>Semua planet bergerak mengelilingi Matahari pada lintasannya masing-masing yang disebut orbit. Urutan planet dari Matahari adalah Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus.</p></div></aside>
+</main>
+<footer>© 2026 · Jelajah Tata Surya | Dibuat untuk belajar dan mengenal alam semesta</footer>
+<dialog id="detailDialog"><button class="close" id="closeDialog">Tutup ✕</button><div id="detailContent"></div></dialog>
+<script>
+const planets=[
+{name:"Merkurius",type:"Planet kebumian",distance:"Sekitar 58 juta km",description:"Merkurius adalah planet terkecil di Tata Surya dan planet yang paling dekat dengan Matahari. Permukaannya dipenuhi kawah, mirip permukaan Bulan. Karena hampir tidak memiliki atmosfer yang dapat menahan panas, suhu siang dan malamnya sangat berbeda.",fact:"Satu tahun di Merkurius hanya sekitar 88 hari Bumi."},
+{name:"Venus",type:"Planet kebumian",distance:"Sekitar 108 juta km",description:"Venus memiliki ukuran yang hampir sama dengan Bumi. Atmosfernya sangat tebal dan didominasi karbon dioksida, sehingga panas terperangkap melalui efek rumah kaca. Inilah sebabnya Venus menjadi planet terpanas di Tata Surya.",fact:"Venus berotasi sangat lambat dan arah rotasinya berlawanan dengan kebanyakan planet."},
+{name:"Bumi",type:"Planet kebumian",distance:"Sekitar 150 juta km",description:"Bumi adalah satu-satunya planet yang diketahui memiliki kehidupan. Permukaannya terdiri dari lautan, daratan, dan atmosfer yang menyediakan udara serta membantu menjaga suhu. Bumi juga memiliki satu satelit alami, yaitu Bulan.",fact:"Sekitar 71% permukaan Bumi tertutup air."},
+{name:"Mars",type:"Planet kebumian",distance:"Sekitar 228 juta km",description:"Mars disebut Planet Merah karena debu dan batuannya mengandung besi oksida. Mars memiliki gunung berapi raksasa, lembah, serta bukti bahwa air pernah mengalir di permukaannya pada masa lampau. Para ilmuwan terus mempelajari planet ini.",fact:"Mars memiliki Olympus Mons, salah satu gunung berapi terbesar yang diketahui di Tata Surya."},
+{name:"Jupiter",type:"Raksasa gas",distance:"Sekitar 778 juta km",description:"Jupiter merupakan planet terbesar di Tata Surya. Planet ini tersusun terutama dari hidrogen dan helium, sehingga tidak memiliki permukaan padat seperti Bumi. Jupiter mempunyai badai besar yang dikenal sebagai Bintik Merah Besar.",fact:"Jupiter memiliki banyak satelit alami, termasuk Ganymede yang merupakan satelit terbesar di Tata Surya."},
+{name:"Saturnus",type:"Raksasa gas",distance:"Sekitar 1,4 miliar km",description:"Saturnus adalah planet raksasa gas yang terkenal dengan cincin-cincinnya. Cincin tersebut tersusun dari banyak partikel es, debu, dan batuan. Saturnus juga memiliki banyak satelit alami, salah satunya Titan.",fact:"Kerapatan rata-rata Saturnus lebih rendah daripada kerapatan air."},
+{name:"Uranus",type:"Raksasa es",distance:"Sekitar 2,9 miliar km",description:"Uranus tampak berwarna biru kehijauan karena gas metana di atmosfernya menyerap cahaya merah. Planet ini sangat dingin dan memiliki kemiringan sumbu rotasi yang ekstrem, seolah-olah berputar sambil menggelinding.",fact:"Uranus membutuhkan sekitar 84 tahun Bumi untuk sekali mengelilingi Matahari."},
+{name:"Neptunus",type:"Raksasa es",distance:"Sekitar 4,5 miliar km",description:"Neptunus adalah planet kedelapan dan yang terjauh dari Matahari. Warnanya biru, dan atmosfernya memiliki angin yang sangat kencang. Karena jaraknya sangat jauh, Neptunus membutuhkan waktu sangat lama untuk menyelesaikan satu orbit.",fact:"Satu tahun di Neptunus berlangsung sekitar 165 tahun Bumi."}
+];
+const dialog=document.getElementById("detailDialog");
+const content=document.getElementById("detailContent");
+document.querySelectorAll("[data-planet]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const p=planets[Number(button.dataset.planet)];
+  content.innerHTML=`<div class="number">MENGENAL PLANET</div><h2>${p.name}</h2><p>${p.description}</p><p><strong>Jenis:</strong> ${p.type}<br><strong>Jarak rata-rata dari Matahari:</strong> ${p.distance}</p><p><strong>Fakta menarik:</strong> ${p.fact}</p>`;
+  dialog.showModal();
+ });
+});
+document.getElementById("closeDialog").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+</script>
+</body>
+</html>
